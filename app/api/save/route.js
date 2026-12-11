@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getPlayerSave, upsertPlayerSave } from '@/lib/db';
 
+const save = await getPlayerSave(username);
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const username = (searchParams.get('username') || '').trim().slice(0, 24);
@@ -26,7 +28,7 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
     }
 
-    upsertPlayerSave({
+    await upsertPlayerSave({
       username,
       state: body.state,
       code: body.code,
