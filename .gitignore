@@ -44,3 +44,8 @@ next-env.d.ts
 /data/*.db
 /data/*.db-wal
 /data/*.db-shm
+
+# SQLite database
+data/*.db
+data/*.db-wal
+data/*.db-shm
