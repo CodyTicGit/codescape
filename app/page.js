@@ -316,25 +316,16 @@ function handleResetCharacter() {
           onResetCharacter={handleResetCharacter}
         />
 
-        <div className="center-column">
-          <GameCanvas state={state} />
-          <div className="chat-box">
-            {state.logs.map((line, i) => (
-              <div key={i} className="chat-line">
-                {line}
-              </div>
-            ))}
-            <div ref={chatEndRef} />
-          </div>
-        </div>
-
-        <div ref={chatBoxRef} className="chat-box">
-          {state.logs.map((line, i) => (
-            <div key={i} className="chat-line">
-              {line}
+          <div className="center-column">
+            <GameCanvas state={state} />
+            <div ref={chatBoxRef} className="chat-box">
+              {state.logs.map((line, i) => (
+                <div key={i} className="chat-line">
+                  {line}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
         <SidePanels
           state={state}
