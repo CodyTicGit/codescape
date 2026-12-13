@@ -42,7 +42,7 @@ export default function CodeEditor({
   return (
     <div className="osrs-panel editor-panel">
       <div className="panel-header">
-        <span>AUTOMATION SCRIPT (PYTHON-ESQUE)</span>
+        <span>AUTOMATION SCRIPT</span>
         <div className="btn-row">
           {!isRunning ? (
             <button className="osrs-btn btn-green" onClick={onRun}>
