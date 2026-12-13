@@ -40,7 +40,7 @@ export default function CodeScapePage() {
   stateRef.current = state;
 
   const vmRef = useRef(null);
-  const chatEndRef = useRef(null);
+  const chatBoxRef = useRef(null);
 
   const tickRateHz = state.unlocked.includes('clock_speed_2')
     ? 8
@@ -63,16 +63,19 @@ export default function CodeScapePage() {
   }, [fetchLeaderboard]);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (chatBoxRef.current) {
+      chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+    }
   }, [state.logs]);
 
   const executeSingleTick = useCallback(() => {
-    setState((prev) => tickWorldTimers(prev));
-
-    if (!vmRef.current) return false;
-
     let nextState = tickWorldTimers(stateRef.current);
 
+    if (!vmRef.current) {
+      stateRef.current = nextState;
+      setState(nextState);
+      return false;
+    }
     try {
       const step = vmRef.current.next();
         if (step.done) {
@@ -238,7 +241,7 @@ function handleResetCharacter() {
         }),
       });
       if (!res.ok) throw new Error('Save failed');
-      setStatusMsg(`Saved "${cleanName}" to SQLite!`);
+      setStatusMsg(`Saved "${cleanName}"`);
       fetchLeaderboard();
     } catch (err) {
       setStatusMsg(`Error: ${err.message}`);
@@ -323,6 +326,14 @@ function handleResetCharacter() {
             ))}
             <div ref={chatEndRef} />
           </div>
+        </div>
+
+        <div ref={chatBoxRef} className="chat-box">
+          {state.logs.map((line, i) => (
+            <div key={i} className="chat-line">
+              {line}
+            </div>
+          ))}
         </div>
 
         <SidePanels
