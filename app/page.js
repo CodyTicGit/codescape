@@ -13,6 +13,7 @@ import {
   tickWorldTimers,
 } from '@/engine/gameReducer';
 import { parsePythonProgram, createVmGenerator } from '@/interpreter/pythonVm';
+import { playSound, setSoundMuted } from '@/engine/soundFx';
 
 export default function CodeScapePage() {
   const [state, setState] = useState(() => createInitialState());
@@ -22,6 +23,16 @@ export default function CodeScapePage() {
   const [leaderboard, setLeaderboard] = useState([]);
 
   const [isMuted, setIsMuted] = useState(false);
+  const mutedRef = useRef(false);
+
+  function toggleMute() {
+    setIsMuted((prev) => {
+      const next = !prev;
+      mutedRef.current = next;
+      setSoundMuted(next);
+      return next;
+    });
+  }
   const [isRunning, setIsRunning] = useState(false);
   const [activeLine, setActiveLine] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
@@ -86,7 +97,7 @@ export default function CodeScapePage() {
       setState(outcome.state);
 
       if (!outcome.result) {
-        playSound('ERROR', isMuted);
+        playSound('ERROR', mutedRef.current);
       } else if (action.type === 'HARVEST') {
         const prevTotalXp = Object.values(prevState.skills).reduce((a, b) => a + b, 0);
         const prevTotalLvl = Object.values(prevState.skills).reduce((s, x) => s + getLevelForXp(x), 0);
@@ -94,20 +105,20 @@ export default function CodeScapePage() {
         const tile = prevState.grid[prevState.player.y]?.[prevState.player.x]?.type || '';
 
         if (nextTotalLvl > prevTotalLvl) {
-          playSound('LEVEL_UP', isMuted);
+          playSound('LEVEL_UP', mutedRef.current);
         } else if (tile.includes('tree')) {
-          playSound('CHOP', isMuted);
+          playSound('CHOP', mutedRef.current);
         } else if (tile.includes('rock')) {
-          playSound('MINE', isMuted);
+          playSound('MINE', mutedRef.current);
         } else {
-          playSound('HARVEST', isMuted);
+          playSound('HARVEST', mutedRef.current);
         }
       } else if (action.type === 'SMELT' || action.type === 'COOK') {
-        playSound(action.type, isMuted);
+        playSound(action.type, mutedRef.current);
       } else if (action.type === 'BANK') {
-        playSound('BANK', isMuted);
+        playSound('BANK', mutedRef.current);
       } else if (action.type === 'MOVE') {
-        playSound('MOVE', isMuted);
+        playSound('MOVE', mutedRef.current);
       }
       return true;
     } catch (err) {
@@ -274,7 +285,7 @@ function handleResetCharacter() {
           />
           <button
             className="osrs-btn"
-            onClick={() => setIsMuted((m) => !m)}
+            onClick={toggleMute}
             title="Toggle Retro Sound Effects"
           >
             {isMuted ? '🔇 Muted' : '🔊 SFX On'}

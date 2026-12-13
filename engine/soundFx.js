@@ -1,3 +1,9 @@
+let globalMuted = false;
+
+export function setSoundMuted(muted) {
+  globalMuted = Boolean(muted);
+}
+
 let audioCtx = null;
 
 function getContext() {
@@ -38,7 +44,7 @@ function playTone(freq, duration, type = 'square', gainVal = 0.08, delay = 0, sl
 }
 
 export function playSound(event, muted = false) {
-  if (muted) return;
+  if (globalMuted || muted) return;
 
   switch (event) {
     case 'MOVE':
