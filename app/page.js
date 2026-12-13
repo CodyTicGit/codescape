@@ -61,24 +61,27 @@ export default function CodeScapePage() {
 
     if (!vmRef.current) return false;
 
+    let nextState = tickWorldTimers(stateRef.current);
+
     try {
       const step = vmRef.current.next();
-      if (step.done) {
-        vmRef.current = null;
-        setIsRunning(false);
-        setActiveLine(null);
-        setState((prev) => ({
-          ...prev,
-          logs: [...prev.logs.slice(-49), 'Script finished execution.'],
-        }));
-        return false;
-      }
+        if (step.done) {
+          vmRef.current = null;
+          setIsRunning(false);
+          setActiveLine(null);
+          stateRef.current = nextState;
+          setState({
+            ...nextState,
+            logs: [...nextState.logs.slice(-49), 'Script finished execution.'],
+          });
+          return false;
+        }
 
       const { lineNum, action } = step.value;
       setActiveLine(lineNum);
 
       const prevState = stateRef.current;
-      const outcome = applyGameAction(prevState, action);
+      const outcome = applyGameAction(nextState, action);
       stateRef.current = outcome.state;
       setState(outcome.state);
 
