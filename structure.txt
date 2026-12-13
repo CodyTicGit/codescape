@@ -1,0 +1,25 @@
+runescript/
+├── package.json
+├── next.config.mjs
+├── data/                        # Git-ignored SQLite database folder
+│   └── runescript.db
+├── lib/
+│   └── db.js                    # SQLite schema & prepared queries (saves + leaderboard)
+├── interpreter/
+│   └── pythonVm.js              # Python parser & tick stepper
+├── engine/
+│   ├── constants.js             # 1–99 XP table, tiles, quests, & tech tree unlocks
+│   └── gameReducer.js           # Pure state transitions for movement, harvesting, & banking
+├── components/
+│   ├── GameCanvas.js            # HTML5 2D pixel-art Lumbridge grid & floating XP drops
+│   ├── CodeEditor.js            # Line-numbered editor with active-line highlight & error bar
+│   └── SidePanels.js            # Skills, Inventory, Quests, Tech Tree, & Leaderboard tabs
+└── app/
+    ├── layout.js                # Root metadata & retro font imports
+    ├── globals.css              # stone panels, gold text, & chatbox styles for UI
+    ├── page.js                  # Main playable game panel
+    └── api/
+        ├── save/
+        │   └── route.js         # GET / POST player progress & active Python script
+        └── leaderboard/
+            └── route.js         # GET / POST high scores (Total Level & GP earned)
