@@ -55,6 +55,17 @@ export function createInitialState() {
   };
 }
 
+export function resetWorldOnly(state) {
+  return {
+    ...state,
+    tickCount: 0,
+    grid: buildGrid(state.gridSize),
+    player: { x: 0, y: 0, facing: 'south' },
+    floatingDrops: [],
+    logs: addLog(state.logs, 'World grid & resources reset! Player returned to (0, 0).'),
+  };
+}
+
 function getInventoryTotal(inv) {
   return Object.values(inv).reduce((sum, n) => sum + n, 0);
 }

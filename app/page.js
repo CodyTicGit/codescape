@@ -7,6 +7,7 @@ import SidePanels from '@/components/SidePanels';
 import { STARTER_CODE, getLevelForXp } from '@/engine/constants';
 import {
   createInitialState,
+  resetWorldOnly,
   applyGameAction,
   tickWorldTimers,
 } from '@/engine/gameReducer';
@@ -41,7 +42,7 @@ export default function CodeScapePage() {
       const data = await res.json();
       if (data.entries) setLeaderboard(data.entries);
     } catch {
-      // Ignore transient network errors
+      // Ignore network errors
     }
   }, []);
 
@@ -142,11 +143,30 @@ export default function CodeScapePage() {
     }
   }
 
-  function handleResetWorld() {
-    handleStop();
-    setErrorMsg('');
-    setState(createInitialState());
+function handleResetWorld() {
+  vmRef.current = null;
+  setIsRunning(false);
+  setActiveLine(null);
+  setErrorMsg('');
+  setState((prev) => {
+    const next = resetWorldOnly(prev);
+    stateRef.current = next;
+    return next;
+  });
+}
+
+function handleResetCharacter() {
+  if (!window.confirm('Reset all skills, GP, bank items, quests, and unlocks?')) {
+    return;
   }
+  vmRef.current = null;
+  setIsRunning(false);
+  setActiveLine(null);
+  setErrorMsg('');
+  const fresh = createInitialState();
+  stateRef.current = fresh;
+  setState(fresh);
+}
 
   function handleLoadPresetCode(preset) {
     handleStop();
@@ -238,7 +258,8 @@ export default function CodeScapePage() {
           onRun={handleRun}
           onStop={handleStop}
           onStep={handleStep}
-          onReset={handleResetWorld}
+          onResetWorld={handleResetWorld}
+          onResetCharacter={handleResetCharacter}
         />
 
         <div className="center-column">

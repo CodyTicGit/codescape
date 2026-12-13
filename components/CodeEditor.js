@@ -11,7 +11,8 @@ export default function CodeEditor({
   onRun,
   onStop,
   onStep,
-  onReset,
+  onResetWorld,
+  onResetCharacter
 }) {
   const textareaRef = useRef(null);
   const gutterRef = useRef(null);
@@ -55,8 +56,11 @@ export default function CodeEditor({
           <button className="osrs-btn" onClick={onStep} disabled={isRunning}>
             Step
           </button>
-          <button className="osrs-btn" onClick={onReset}>
+          <button className="osrs-btn" onClick={onResetWorld}>
             Reset World
+          </button>
+          <button className="osrs-btn btn-red" onClick={onResetCharacter}>
+            Reset Character
           </button>
         </div>
       </div>
