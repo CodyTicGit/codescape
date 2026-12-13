@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { playSound } from '@/engine/soundFx';
 import GameCanvas from '@/components/GameCanvas';
 import CodeEditor from '@/components/CodeEditor';
 import SidePanels from '@/components/SidePanels';
